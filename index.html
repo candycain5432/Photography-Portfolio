@@ -1,873 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography Portfolio</title>
-    <link rel="icon" href="https://i.postimg.cc/LsdCgV5K/151270872.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0a0a0a;
-            --text: #e8e8e8;
-            --accent: #f4f4f4;
-            --dim: #666666;
-            --highlight: #d4a574;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Work Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            cursor: default;
-        }
-
-        /* Custom Cursor - Desktop Only */
-        @media (min-width: 769px) {
-            body * {
-                cursor: none;
-            }
-
-            #cursor {
-                width: 12px;
-                height: 12px;
-                border: 2px solid var(--highlight);
-                border-radius: 50%;
-                position: fixed;
-                pointer-events: none;
-                z-index: 9999;
-                transition: transform 0.15s ease, opacity 0.15s ease;
-                mix-blend-mode: difference;
-            }
-
-            #cursor.hover {
-                transform: scale(3);
-                background: rgba(212, 165, 116, 0.1);
-            }
-        }
-
-        @media (max-width: 768px) {
-            #cursor {
-                display: none !important;
-            }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 2rem 4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0) 100%);
-            animation: slideDown 0.8s ease;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            z-index: 1001;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 300;
-            font-size: 0.95rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            position: relative;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--highlight);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--highlight);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hamburger Menu */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            z-index: 1001;
-            gap: 6px;
-        }
-
-        .hamburger span {
-            width: 30px;
-            height: 2px;
-            background: var(--text);
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(8px, -8px);
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.03) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.02) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            text-align: center;
-            z-index: 1;
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(4rem, 12vw, 10rem);
-            font-weight: 900;
-            line-height: 0.9;
-            margin-bottom: 2rem;
-            letter-spacing: -0.03em;
-            animation: fadeInUp 1s ease 0.3s both;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--dim);
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(-10px); }
-        }
-
-        .scroll-indicator::before {
-            content: '';
-            display: block;
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, transparent, var(--highlight));
-            margin: 0 auto 10px;
-        }
-
-        /* Gallery Section */
-        .gallery {
-            padding: 8rem 4rem;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 900;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        .section-subtitle {
-            font-size: 1rem;
-            color: var(--dim);
-            margin-bottom: 5rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.2s forwards;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 2rem;
-            margin-bottom: 8rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: fadeInUp 0.8s ease forwards;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:nth-child(1) {
-            grid-column: span 7;
-            animation-delay: 0.1s;
-        }
-
-        .gallery-item:nth-child(2) {
-            grid-column: span 5;
-            animation-delay: 0.2s;
-        }
-
-        .gallery-item:nth-child(3) {
-            grid-column: span 5;
-            animation-delay: 0.3s;
-        }
-
-        .gallery-item:nth-child(4) {
-            grid-column: span 7;
-            animation-delay: 0.4s;
-        }
-
-        .gallery-item:nth-child(5) {
-            grid-column: span 6;
-            animation-delay: 0.5s;
-        }
-
-        .gallery-item:nth-child(6) {
-            grid-column: span 6;
-            animation-delay: 0.6s;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s ease;
-            aspect-ratio: 3/4;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7));
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .gallery-item:hover::after {
-            opacity: 1;
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 2rem;
-            color: white;
-            transform: translateY(100%);
-            transition: transform 0.4s ease;
-            z-index: 2;
-        }
-
-        .gallery-item:hover .gallery-caption {
-            transform: translateY(0);
-        }
-
-        .caption-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .caption-meta {
-            font-size: 0.85rem;
-            font-weight: 300;
-            letter-spacing: 0.05em;
-            color: rgba(255,255,255,0.7);
-        }
-
-        /* About Section */
-        .about {
-            padding: 8rem 4rem;
-            background: linear-gradient(to bottom, var(--bg) 0%, #0d0d0d 100%);
-        }
-
-        .about-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 600px;
-            object-fit: cover;
-            filter: grayscale(100%);
-            transition: filter 0.6s ease;
-        }
-
-        .about-image:hover img {
-            filter: grayscale(0%);
-        }
-
-        .about-image::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            left: -20px;
-            right: 20px;
-            bottom: 20px;
-            border: 2px solid var(--highlight);
-            z-index: -1;
-        }
-
-        .about-text h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 900;
-            margin-bottom: 2rem;
-            letter-spacing: -0.02em;
-        }
-
-        .about-text p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: var(--dim);
-            margin-bottom: 1.5rem;
-            font-weight: 300;
-        }
-
-        .about-text .highlight {
-            color: var(--text);
-            font-weight: 400;
-        }
-
-        /* No scrollbar for about text */
-        .no-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;     /* Firefox */
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;             /* Chrome, Safari, Opera */
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 8rem 4rem;
-            text-align: center;
-        }
-
-        .contact h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 900;
-            margin-bottom: 2rem;
-            letter-spacing: -0.02em;
-        }
-
-        .contact-links {
-            display: flex;
-            gap: 3rem;
-            justify-content: center;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-link {
-            font-size: 1.2rem;
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 300;
-            letter-spacing: 0.05em;
-            position: relative;
-            padding: 1rem 2rem;
-            border: 1px solid var(--dim);
-            transition: all 0.3s ease;
-        }
-
-        .contact-link:hover {
-            border-color: var(--highlight);
-            color: var(--highlight);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            padding: 4rem;
-            text-align: center;
-            border-top: 1px solid #1a1a1a;
-            color: var(--dim);
-            font-size: 0.9rem;
-            font-weight: 300;
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1.5rem 2rem;
-                background: rgba(10,10,10,0.98);
-            }
-
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                height: 100vh;
-                width: 70%;
-                max-width: 300px;
-                background: rgba(10,10,10,0.98);
-                flex-direction: column;
-                padding: 6rem 2rem 2rem;
-                gap: 2rem;
-                transition: right 0.3s ease;
-                backdrop-filter: blur(10px);
-                border-left: 1px solid #1a1a1a;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .nav-links a {
-                font-size: 1.1rem;
-                padding: 0.5rem 0;
-            }
-
-            .hero {
-                height: 100svh;
-            }
-
-            .hero-title {
-                font-size: clamp(3rem, 15vw, 5rem);
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-                letter-spacing: 0.15em;
-            }
-
-            .scroll-indicator {
-                bottom: 2rem;
-            }
-
-            .gallery {
-                padding: 4rem 2rem;
-            }
-
-            .section-subtitle {
-                margin-bottom: 3rem;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .gallery-item {
-                grid-column: span 1 !important;
-            }
-
-            .gallery-item img {
-                aspect-ratio: 4/5;
-            }
-
-            .gallery-caption {
-                padding: 1.5rem;
-            }
-
-            .caption-title {
-                font-size: 1.2rem;
-            }
-
-            .caption-meta {
-                font-size: 0.8rem;
-            }
-
-            .about {
-                padding: 4rem 2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .about-image {
-                order: 1;
-            }
-
-            .about-image img {
-                height: 400px;
-            }
-
-            .about-image::before {
-                top: -10px;
-                left: -10px;
-                right: 10px;
-                bottom: 10px;
-            }
-
-            .about-text {
-                order: 2;
-            }
-
-            .about-text p {
-                font-size: 1rem;
-            }
-
-            .contact {
-                padding: 4rem 2rem;
-            }
-
-            .contact-links {
-                flex-direction: column;
-                align-items: center;
-                gap: 1.5rem;
-            }
-
-            .contact-link {
-                width: 80%;
-                max-width: 300px;
-            }
-
-            footer {
-                padding: 3rem 2rem;
-            }
-
-            /* Mobile touch improvements */
-            .gallery-item::after {
-                opacity: 0;
-            }
-
-            .gallery-caption {
-                transform: translateY(0);
-                background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.9) 40%);
-                padding: 4rem 1.5rem 1.5rem;
-            }
-        }
-
-        /* Tablet adjustments */
-        @media (min-width: 769px) and (max-width: 1024px) {
-            nav {
-                padding: 1.5rem 3rem;
-            }
-
-            .nav-links {
-                gap: 2rem;
-            }
-
-            .nav-links a {
-                font-size: 0.9rem;
-            }
-
-            .gallery {
-                padding: 6rem 3rem;
-            }
-
-            .about {
-                padding: 6rem 3rem;
-            }
-
-            .about-content {
-                gap: 4rem;
-            }
-
-            .contact {
-                padding: 6rem 3rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>William Cain | Photographs</title>
+  <meta name="description" content="Plane spotting at RDU by William Cain. Every frame from the end of the runway, shot on a Canon Rebel T3i with a 75–300mm.">
+  <meta name="author" content="William Cain">
+  <meta name="theme-color" content="#cde5fb">
+  <link rel="canonical" href="https://williamcainphotos.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://williamcainphotos.com/">
+  <meta property="og:title" content="Look up. | William Cain Photographs">
+  <meta property="og:description" content="Plane spotting at RDU: every frame from the end of the runway.">
+  <meta property="og:image" content="https://williamcainphotos.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/gochi-hand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/b612-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/planes/IMG_5239-l.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div id="cursor"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="scribble" viewBox="0 0 40 24"><path d="M3 17.5c7.5-6 17-9.6 30.5-9.2" /><path d="M26.5 2.8c3.2 1.7 6 3.4 8.3 5.4-2.4 2-4.6 4.3-6.4 7" /></symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M12 1.5c.9 0 1.4 1 1.4 2.2v5.5l7.6 4.5v2.2l-7.6-2.3v4.8l2.3 1.7v1.5L12 20.5l-3.7 1.1v-1.5l2.3-1.7v-4.8L3 15.9v-2.2l7.6-4.5V3.7c0-1.2.5-2.2 1.4-2.2z"/></symbol>
+  </svg>
+  <a class="skip" href="#frames">Skip to the photos</a>
 
-    <nav>
-        <div class="logo">WILLIAM CAIN</div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#work">Work</a></li>
-            <li><a href="Allphotos.html">Gallery</a></li>
-            <li><a href="albums.html">Albums</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">
+        <img class="logo" src="assets/favicon.svg" width="44" height="44" alt="">
+        <span class="brand-name">William Cain <span class="brand-sub">photographs</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#board">Spotted</a>
+        <a href="#takeoff">Takeoff</a>
+        <a href="#days">Days</a>
+        <a href="#frames">Frames</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn btn-line nav-home" data-home href="https://williamcain.net">Main portfolio<span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
+  </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Visual<br>Stories</h1>
-            <p class="hero-subtitle">Photography & Film</p>
+  <!-- the little plane that flies down the page as you scroll (decoration only) -->
+  <div class="flight" aria-hidden="true">
+    <div class="flight-line"></div>
+    <ol class="flight-stops" id="flightStops"></ol>
+    <svg class="flight-plane" id="flightPlane" viewBox="0 0 24 24"><use href="#plane"/></svg>
+  </div>
+
+  <main>
+    <!-- HERO: the title on the left, a camera viewfinder on the right that hunts for focus,
+         locks on, fires, and moves to the next shot. Press the shutter to fire it yourself. -->
+    <section class="hero" id="top" aria-labelledby="lookup">
+      <div class="wrap hero-wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hand hello" id="hello"></p>
+            <h1 class="lookup" id="lookup"></h1>
+            <p class="statement" id="statement"></p>
+            <p class="intro" id="intro"></p>
+            <div class="cta">
+              <a class="btn btn-ink" href="#frames">See every frame <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-line" href="#contact" data-email>Email me</a>
+            </div>
+          </div>
+
+          <figure class="vf" id="vf">
+            <div class="vf-body">
+              <button class="vf-screen" type="button" id="vfOpen" aria-label="Open this photo">
+                <img class="vf-img" id="vfImg" src="img/planes/IMG_5239-l.webp" alt="Avelo 737 climbing out" width="2000" height="1333" fetchpriority="high">
+                <span class="vf-overlay" aria-hidden="true">
+                  <span class="vf-corner c1"></span><span class="vf-corner c2"></span><span class="vf-corner c3"></span><span class="vf-corner c4"></span>
+                  <svg class="vf-points" viewBox="0 0 300 200" preserveAspectRatio="none">
+                    <rect x="146" y="42" width="8" height="7"/><rect x="96" y="70" width="8" height="7"/><rect x="196" y="70" width="8" height="7"/>
+                    <rect x="66" y="96" width="8" height="7"/><rect x="146" y="96" width="8" height="7"/><rect x="226" y="96" width="8" height="7"/>
+                    <rect x="96" y="123" width="8" height="7"/><rect x="196" y="123" width="8" height="7"/><rect x="146" y="150" width="8" height="7"/>
+                  </svg>
+                  <span class="vf-af" id="vfAf"></span>
+                  <span class="vf-tag vf-tag--mode">AI SERVO</span>
+                  <span class="vf-tag vf-tag--rec" id="vfRec">● REC</span>
+                </span>
+                <span class="vf-blackout" id="vfBlack" aria-hidden="true"></span>
+              </button>
+              <div class="vf-lcd" aria-hidden="true">
+                <span id="vfTime">--:--:--</span>
+                <span id="vfExp" class="vf-exp"></span>
+                <span class="vf-grow"></span>
+                <span class="vf-lock" id="vfLock">●</span>
+                <span id="vfCount">[0/0]</span>
+              </div>
+            </div>
+            <figcaption class="vf-cap"><span class="hand" id="vfCap"></span></figcaption>
+
+            <button class="shutter" type="button" id="shutter" aria-label="Press the shutter: take the next shot">
+              <span class="shutter-btn" aria-hidden="true"></span>
+            </button>
+            <span class="hand shutter-note" aria-hidden="true"><span>press the<br>shutter</span><svg class="arr" viewBox="0 0 40 24"><use href="#scribble"/></svg></span>
+          </figure>
+
+          <ul class="stickers" id="stickers" aria-label="A few facts"></ul>
         </div>
-        <div class="scroll-indicator"></div>
+      </div>
     </section>
 
-    <section id="work" class="gallery">
-        <h2 class="section-title">Selected Works</h2>
-        <p class="section-subtitle">2025 Collection</p>
-        
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/52nstMzL/20240617-125547-3ab4.jpg" alt="Urban landscape">
-                <div class="gallery-caption">
-                    <div class="caption-title">Purple Hydrangea</div>
-                    <div class="caption-meta">North Carolina, 2025</div>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/jSZMjrf7/20240608-203223-ecaa.jpg" alt="Mountain landscape">
-                <div class="gallery-caption">
-                    <div class="caption-title">Bridge Sunset</div>
-                    <div class="caption-meta">Surf City NC, 2025</div>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/NfdnKY8h/IMG-3312.jpg" alt="Nature scene">
-                <div class="gallery-caption">
-                    <div class="caption-title">NC Skyline</div>
-                    <div class="caption-meta">NC, 2025</div>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/rFsgsH8h/DSC-0018.jpg" alt="Forest landscape">
-                <div class="gallery-caption">
-                    <div class="caption-title">Fruit Splash</div>
-                    <div class="caption-meta">North Carolina, 2025</div>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/bw3mvjnx/20241210-163825-d726.jpg" alt="Beach scene">
-                <div class="gallery-caption">
-                    <div class="caption-title">Candy Cane</div>
-                    <div class="caption-meta">North Carolina, 2025</div>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://i.postimg.cc/Cx7fTh8S/IMG-1065.jpg" alt="Desert landscape">
-                <div class="gallery-caption">
-                    <div class="caption-title">Fallen Soldiers</div>
-                    <div class="caption-meta">The Montford Point Marine Memorial NC, 2025</div>
-                </div>
-            </div>
+    <div class="marquee-clip" aria-hidden="true">
+      <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+    </div>
+
+    <!-- SPOTTED: a split-flap departures board, one row per airline. Click a row to filter. -->
+    <section class="section" id="board" aria-labelledby="board-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title" id="board-h" data-stretch>Spotted at RDU</h2>
+          <p class="hand head-note">tap a row to see those photos <svg class="arr" viewBox="0 0 40 24" aria-hidden="true"><use href="#scribble"/></svg></p>
         </div>
+        <div class="fids">
+          <div class="fids-top">
+            <span class="fids-name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg> Departures &amp; arrivals</span>
+            <span class="fids-clock" id="fidsClock" aria-hidden="true"></span>
+          </div>
+          <div class="fids-head" aria-hidden="true">
+            <span class="c-seen">First seen</span><span class="c-air">Airline</span><span class="c-n"><span class="lg">Frames</span><span class="sm">No.</span></span><span class="c-rem">Remarks</span>
+          </div>
+          <ul class="fids-rows" id="fidsRows" aria-label="Airlines spotted"></ul>
+        </div>
+      </div>
     </section>
 
-    <section id="about" class="about">
-        <div class="about-content">
-            <div class="about-image">
-                <img src="https://i.postimg.cc/9FHyTFHL/20251025-132035.jpg" alt="Photographer portrait">
+    <!-- TAKEOFF: one departure, frame by frame. Scrolling through the section plays it. -->
+    <section class="seq" id="takeoff" aria-labelledby="takeoff-h">
+      <div class="seq-sticky">
+        <div class="wrap seq-in">
+          <div class="seq-text">
+            <p class="hand seq-note" id="seqNote"></p>
+            <h2 class="title seq-title" id="takeoff-h"></h2>
+            <p class="seq-copy" id="seqCopy"></p>
+            <p class="seq-hint" id="seqHint" aria-hidden="true">scroll <span>↓</span></p>
+          </div>
+          <div class="seq-stage">
+            <div class="seq-frames" id="seqFrames"></div>
+            <div class="seq-bar">
+              <span class="seq-t" id="seqT">T+0.00s</span>
+              <span class="seq-label hand" id="seqLabel"></span>
+              <span class="seq-n" id="seqN"></span>
             </div>
-            <div class="about-text">
-                <h2>About the Artist</h2>
-                <p><span class="highlight">I'm a young photographer who loves capturing the quiet moments that most people don't always notice. My work explores how natural light, real emotion, and the beauty in everyday places come together to tell a story.</span></p>
-
-                <p>Even though I'm still a sophomore in high school, I've spent years practicing and growing my skills. I've had the chance to work with people who appreciate honest, meaningful photos, and I'm always excited to learn more. My approach is simple: <span class="highlight">find the extraordinary in the ordinary.</span></p>
-
-                <p>Each photograph I take is an invitation to pause, look a little closer, and see the world from a different perspective — even if it's just for a moment.</p>
-                
-                <p>I plan a career in aviation keeping photography as a hobby. I plan to take photos of the different cities and countries I visit focusing on urban photography. My other interests include Programming (mostly vibe coding), Mountain Biking (I race for NC NICA), Electrical Engineering and video games (Apex Legends, Rocket League, and some War Thunder).</p>
-                
-                <p>My favorite saying is "Memento mori" (remember that you must die). This reminds us that death is a part of life and to enjoy the world you live in while you can.</p>
-            </div>
+            <div class="seq-line" id="seqLine"><span class="seq-head" id="seqHead"></span></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="contact" class="contact">
-        <h2>Let's Create<br>Something Beautiful</h2>
-        <div class="contact-links">
-            <a href="mailto:williamtylercain441@gmail.com" class="contact-link">EMAIL</a>
-            <a href="tel:+19842983211" class="contact-link">PHONE</a>
+    <!-- DAYS: each day out is a boarding pass with a few favorites taped next to it -->
+    <section class="section" id="days" aria-labelledby="days-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title" id="days-h" data-stretch>Days at the fence</h2>
+          <p class="hand head-note" id="daysNote"></p>
         </div>
+        <div class="passes" id="passes"></div>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 William Cain. All rights reserved.</p>
-    </footer>
+    <!-- FRAMES: every photo, grouped by day, with filters -->
+    <section class="section" id="frames" aria-labelledby="frames-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title" id="frames-h" data-stretch>Every frame</h2>
+          <p class="lede">No cherry-picking: this is the whole camera roll. The ones with a star are my favorites.</p>
+        </div>
+        <div class="filters">
+          <div class="chips" id="shootChips" role="group" aria-label="Filter by day"></div>
+          <div class="chips chips--air" id="airChips" role="group" aria-label="Filter by airline"></div>
+        </div>
+        <p class="showing" id="showing" aria-live="polite"></p>
+        <div class="gallery" id="gallery"></div>
+        <p class="empty" id="empty" hidden>Nothing matches that. <button type="button" id="reset">Show everything</button></p>
+      </div>
+    </section>
 
-    <script>
-        // Hamburger menu functionality
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        const navLinksItems = document.querySelectorAll('.nav-links a');
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title" id="about-h" data-stretch>Behind the lens</h2>
+        </div>
+        <div class="about">
+          <div class="about-text" id="aboutText"></div>
+          <div class="postit"><p class="postit-label">Up next</p><p class="hand" id="next"></p></div>
+        </div>
+        <ul class="stats" id="stats" aria-label="Logbook numbers"></ul>
+        <h3 class="subtitle">In the bag</h3>
+        <ul class="gear" id="gear" aria-label="Camera gear"></ul>
+      </div>
+    </section>
 
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
+    <!-- CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 class="title title--huge" id="contact-h" data-stretch>Say hi</h2>
+        <p class="lede" id="contactText"></p>
+        <p class="mail"><a href="#contact" data-email data-email-text>Email me</a></p>
+        <div class="contact-row">
+          <ul class="socials" id="socials" aria-label="Elsewhere"></ul>
+          <a class="btn btn-fuel btn-big" data-kofi href="https://ko-fi.com/williamcain" target="_blank" rel="noopener">Buy me a Red Bull<span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+        <p class="hand signoff">Blue skies and tailwinds <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg> — William</p>
+      </div>
+    </section>
+  </main>
 
-        // Close menu when clicking on a link
-        navLinksItems.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> William Cain · every photo shot at RDU · please ask before reusing</p>
+      <p>Set in Mona Sans, Source Serif, Gochi Hand and B612 Mono (the typeface Airbus made for its cockpits).</p>
+    </div>
+  </footer>
 
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            }
-        });
+  <!-- Photo viewer -->
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <div class="viewer-stage" id="viewerStage"><img id="viewerImg" alt=""></div>
+    <div class="viewer-burst" id="viewerBurst" hidden>
+      <button class="burst-play" type="button" id="burstPlay"><span aria-hidden="true">▶</span> Play</button>
+      <p class="burst-label" id="burstLabel"></p>
+      <div class="burst-strip" id="burstStrip" role="group" aria-label="Frames in this burst"></div>
+    </div>
+    <div class="viewer-bar">
+      <div class="viewer-info">
+        <p class="viewer-cap"><span id="viewerCap"></span> <span class="viewer-count" id="viewerCount"></span></p>
+        <p class="viewer-meta" id="viewerMeta"></p>
+        <p class="viewer-print" id="viewerPrint" hidden><a id="viewerPrintLink" href="#"></a></p>
+      </div>
+      <div class="viewer-actions">
+        <button class="btn btn-line btn-sm" type="button" data-step="-1"><span aria-hidden="true">←</span>&nbsp;Prev</button>
+        <button class="btn btn-line btn-sm" type="button" data-step="1">Next&nbsp;<span aria-hidden="true">→</span></button>
+        <button class="btn btn-ink btn-sm" type="button" data-close autofocus>Close</button>
+      </div>
+    </div>
+  </dialog>
 
-        // Custom cursor - desktop only
-        const cursor = document.getElementById('cursor');
-        if (window.innerWidth > 768) {
-            let mouseX = 0, mouseY = 0;
-            let cursorX = 0, cursorY = 0;
-
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-            });
-
-            function animateCursor() {
-                cursorX += (mouseX - cursorX) * 0.15;
-                cursorY += (mouseY - cursorY) * 0.15;
-                
-                cursor.style.left = cursorX + 'px';
-                cursor.style.top = cursorY + 'px';
-                
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-
-            // Hover effect on interactive elements
-            const interactiveElements = document.querySelectorAll('a, .gallery-item');
-            interactiveElements.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    cursor.classList.add('hover');
-                });
-                el.addEventListener('mouseleave', () => {
-                    cursor.classList.remove('hover');
-                });
-            });
-        }
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Parallax effect on scroll - desktop only
-        if (window.innerWidth > 768) {
-            window.addEventListener('scroll', () => {
-                const scrolled = window.pageYOffset;
-                const heroContent = document.querySelector('.hero-content');
-                if (heroContent) {
-                    heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
-                    heroContent.style.opacity = 1 - (scrolled / 800);
-                }
-            });
-        }
-    </script>
+  <script src="js/frames.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
